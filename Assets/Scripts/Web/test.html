@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 测试页面</title>
+    <style>
+        /* ======================== 基础重置 ======================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", "Microsoft YaHei", sans-serif;
+        }
+
+        :root {
+            /* 自定义 CSS 变量 - 方便主题切换 */
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 暗黑模式变量覆盖 */
+        .dark-mode {
+            --primary-color: #4dabf7;
+            --secondary-color: #4ade80;
+            --text-color: #e9ecef;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh; /* 视口高度满屏 */
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        /* ======================== 布局样式 ======================== */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 粘性导航栏 */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            padding: 1rem 0; /* rem 单位 */
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        /* 导航链接hover下划线动画 */
+        .nav-menu a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background-color: #2980b9;
+        }
+
+        /* ======================== 英雄区 ======================== */
+        .hero {
+            height: calc(100vh - 80px); /* 视口高度 - 导航栏高度 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #8e44ad 100%);
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 4rem); /* 响应式字体大小 */
+            margin-bottom: 1rem;
+        }
+
+        .hero-desc {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ======================== 卡片模块 ======================== */
+        .card-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 自适应网格 */
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-img {
+            height: 200px;
+            background-color: #ddd;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ======================== 数据统计模块 ======================== */
+        .stats {
+            padding: 4rem 0;
+            background-color: var(--primary-color);
+            color: white;
+            margin: 4rem 0;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            /* 数字增长动画 */
+            animation: countUp 2s ease-out;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ======================== 表单模块 ======================== */
+        .form-section {
+            padding: 4rem 0;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        /* ======================== 模态框 ======================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            padding: 2rem;
+            transform: translateY(-20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            background-color: #e74c3c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* ======================== 动画定义 ======================== */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ======================== 响应式样式 ======================== */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 1rem;
+                background-color: #ffcc70;
+            }
+
+            .hero {
+                height: calc(100vh - 70px);
+                padding: 1rem 0;
+            }
+
+            .stats-grid {
+                flex-direction: column;
+                align-items: center;
+                
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+                background-color: #cc70ff;
+            }            
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">CSS测试站</div>
+                <div class="nav-menu">
+                    <a href="#home">首页</a>
+                    <a href="#cards">卡片</a>
+                    <a href="#stats">数据</a>
+                    <a href="#form">表单</a>
+                </div>
+                <button class="theme-toggle" id="themeToggle">切换暗黑模式</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 class="hero-title">CSS 特性测试页面</h1>
+            <p class="hero-desc">包含 vh/rem/calc/响应式/动画/网格布局/弹性布局/自定义变量/暗黑模式等特性，可直接测试各类 CSS 效果</p>
+            <button class="btn btn-primary" id="openModal">打开模态框</button>
+        </div>
+    </section>
+
+    <!-- 卡片模块 -->
+    <section class="card-section" id="cards">
+        <div class="container">
+            <h2 class="section-title">自适应卡片网格</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-img">卡片1</div>
+                    <div class="card-content">
+                        <h3 class="card-title">测试卡片标题</h3>
+                        <p class="card-desc">这是测试卡片的描述文本，使用 rem 单位设置字体大小，卡片有 hover 动画效果，整体布局使用 grid 自适应。</p>
+                        <button class="btn btn-primary">查看详情</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">卡片2</div>
+                    <div class="card-content">
+                        <h3 class="card-title">响应式布局测试</h3>
+                        <p class="card-desc">在手机端会自动变成单列布局，平板端双列，桌面端三列，使用了 minmax 和 auto-fit 特性。</p>
+                        <button class="btn btn-primary">查看详情</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">卡片3</div>
+                    <div class="card-content">
+                        <h3 class="card-title">CSS 变量测试</h3>
+                        <p class="card-desc">卡片背景色、文字色都使用 CSS 自定义变量，切换暗黑模式时会自动更新样式。</p>
+                        <button class="btn btn-primary">查看详情</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据统计模块 -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">CSS 特性</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">响应式断点</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">主题模式</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">浏览器兼容</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 表单模块 -->
+    <section class="form-section" id="form">
+        <div class="container">
+            <h2 class="section-title">表单样式测试</h2>
+            <div class="form-container">
+                <form>
+                    <div class="form-group">
+                        <label for="name">姓名</label>
+                        <input type="text" id="name" placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">邮箱</label>
+                        <input type="email" id="email" placeholder="请输入邮箱">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">留言</label>
+                        <textarea id="message" rows="5" placeholder="请输入留言内容"></textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary">提交</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模态框 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h3>CSS 模态框测试</h3>
+            <p>这个模态框使用了 vw/vh 单位设置全屏遮罩，包含淡入淡出和位移动画，点击关闭按钮可隐藏。</p>
+            <button class="modal-close" id="closeModal">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 简单的交互脚本，用于测试样式交互
+        // 暗黑模式切换
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // 模态框控制
+        const openModal = document.getElementById('openModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+
+        openModal.addEventListener('click', () => {
+            modalOverlay.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+        });
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

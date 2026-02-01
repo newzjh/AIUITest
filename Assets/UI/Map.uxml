@@ -1,0 +1,66 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="main-container" style="flex-direction: row; width: 100%; height: 100%; background-color: rgb(75, 58, 46);">
+        <ui:VisualElement name="left-panel" style="width: 120px; flex-direction: column; padding: 8px; background-color: rgb(45, 36, 29);">
+            <ui:Image name="avatar-img" style="width: 60px; height: 60px; border-radius: 4px; border: 2px solid rgb(217, 165, 102);" />
+            <ui:Label text="1000" style="color: white; font-size: 16px;" />
+            <ui:VisualElement style="flex-direction: row; align-items: center; margin: 4px 0;">
+                <ui:VisualElement style="width: 100px; height: 8px; background-color: rgb(138, 121, 104); border-radius: 4px;">
+                    <ui:VisualElement style="width: 100%; height: 100%; background-color: rgb(217, 165, 102); border-radius: 4px;" />
+                </ui:VisualElement>
+                <ui:Label text="00" style="color: white; margin-left: 4px;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-direction: row; align-items: center; margin: 4px 0;">
+                <ui:VisualElement style="width: 100px; height: 8px; background-color: rgb(138, 121, 104); border-radius: 4px;">
+                    <ui:VisualElement style="width: 0%; height: 100%; background-color: rgb(217, 165, 102); border-radius: 4px;" />
+                </ui:VisualElement>
+                <ui:Label text="00" style="color: white; margin-left: 4px;" />
+            </ui:VisualElement>
+            <ui:Label text="姓名" style="color: rgb(217, 165, 102); margin-top: 8px;" />
+            <ui:Label text="生命" style="color: rgb(217, 165, 102); margin-top: 4px;" />
+            <ui:Label text="内力" style="color: rgb(217, 165, 102); margin-top: 4px;" />
+            <ui:Label text="内力" style="color: rgb(217, 165, 102); margin-top: 4px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="center-panel" style="flex-grow: 1; flex-direction: column; margin: 0 8px;">
+            <ui:VisualElement style="height: 40px; background-color: rgb(107, 85, 68); align-items: center; justify-content: space-between; padding: 0 8px;">
+                <ui:VisualElement />
+                <ui:VisualElement style="flex-direction: row; gap: 8px;">
+                    <ui:Button name="btn-menu" style="width: 24px; height: 24px; background-image: url(&apos;menu-icon&apos;); background-size: contain;" />
+                    <ui:Button name="btn-add" style="width: 24px; height: 24px; background-image: url(&apos;add-icon&apos;); background-size: contain;" />
+                    <ui:Button name="btn-close" style="width: 24px; height: 24px; background-image: url(&apos;close-icon&apos;); background-size: contain;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="map-container" style="flex-grow: 1; background-color: rgb(232, 220, 197); margin: 8px 0; border: 2px solid rgb(107, 85, 68); position: relative;">
+                <ui:Image name="map-bg" style="width: 100%; height: 100%; background-image: url(&apos;taigu-village-map&apos;); background-size: cover;" />
+                <ui:Label text="太吾村" style="position: absolute; top: 20px; left: 20px; font-size: 20px; color: rgb(45, 36, 29); font-weight: bold;" />
+                <ui:Button name="btn-close-map" style="position: absolute; top: 16px; right: 16px; width: 28px; height: 28px; background-color: rgb(217, 165, 102); border-radius: 14px; justify-content: center; align-items: center;">
+                    <ui:Label text="×" style="color: rgb(45, 36, 29); font-size: 18px;" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-direction: row; justify-content: space-around; margin-bottom: 8px;">
+                <ui:Button name="btn-explore" style="width: 120px; height: 50px; background-color: rgb(45, 36, 29); color: white; font-size: 20px; border-radius: 4px; background-image: url(&apos;ink-btn-bg&apos;); background-size: cover;">
+                    <ui:Label text="探索" />
+                </ui:Button>
+                <ui:Button name="btn-cultivate" style="width: 120px; height: 50px; background-color: rgb(139, 90, 43); color: white; font-size: 20px; border-radius: 4px; background-image: url(&apos;ink-btn-bg&apos;); background-size: cover;">
+                    <ui:Label text="修炼" />
+                </ui:Button>
+                <ui:Button name="btn-bag" style="width: 120px; height: 50px; background-color: rgb(45, 36, 29); color: white; font-size: 20px; border-radius: 4px; background-image: url(&apos;ink-btn-bg&apos;); background-size: cover;">
+                    <ui:Label text="背包" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="right-panel" style="width: 80px; flex-direction: column; padding: 8px; background-color: rgb(45, 36, 29);">
+            <ui:VisualElement style="flex-direction: column; align-items: center; margin-bottom: 12px;">
+                <ui:Image name="icon-task" style="width: 48px; height: 48px; background-image: url(&apos;task-icon&apos;); background-size: contain; border: 2px solid rgb(217, 165, 102); padding: 4px;" />
+                <ui:Label text="任务" style="color: rgb(217, 165, 102); margin-top: 4px;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-direction: column; align-items: center; margin-bottom: 12px;">
+                <ui:Image name="icon-skill" style="width: 48px; height: 48px; background-image: url(&apos;skill-icon&apos;); background-size: contain; border: 2px solid rgb(138, 121, 104); padding: 4px;" />
+                <ui:Label text="功法" style="color: rgb(217, 165, 102); margin-top: 4px;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-direction: column; align-items: center;">
+                <ui:Image name="icon-craft" style="width: 48px; height: 48px; background-image: url(&apos;craft-icon&apos;); background-size: contain; border: 2px solid rgb(138, 121, 104); padding: 4px;" />
+                <ui:Label text="技艺" style="color: rgb(217, 165, 102); margin-top: 4px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

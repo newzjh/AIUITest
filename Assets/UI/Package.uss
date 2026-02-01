@@ -1,0 +1,140 @@
+/* 背包主窗口样式 */
+.backpack-window {
+    /* 深色渐变背景，贴合游戏UI质感 */
+    background-image: linear-gradient(rgba(20, 10, 50, 0.95), rgba(10, 5, 30, 0.95));
+    border: 2px solid rgba(150, 100, 255, 0.8);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(100, 50, 200, 0.5);
+    padding: 16px;
+}
+
+/* 标题栏样式 */
+.title-bar {
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(180, 140, 255, 0.4);
+}
+
+.title-bar > Label {
+    font-family: "Microsoft YaHei UI";
+    font-size: 24px;
+    font-weight: bold;
+    color: rgba(240, 220, 255, 1);
+    text-shadow: 0 0 8px rgba(150, 100, 255, 0.8);
+}
+
+/* 关闭按钮样式 */
+.close-btn {
+    background-color: rgba(80, 30, 120, 0.7);
+    border: 1px solid rgba(200, 150, 255, 0.6);
+    border-radius: 6px;
+    color: white;
+    font-size: 20px;
+    transition: background-color 0.2s;
+}
+
+.close-btn:hover {
+    background-color: rgba(120, 50, 180, 0.9);
+    box-shadow: 0 0 10px rgba(200, 150, 255, 0.8);
+}
+
+/* 侧边分类栏样式 */
+.category-sidebar {
+    background-color: rgba(30, 15, 60, 0.6);
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid rgba(130, 80, 220, 0.5);
+}
+
+/* 分类按钮通用样式 */
+.category-sidebar > Button {
+    font-family: "Microsoft YaHei UI";
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+/* 选中的分类按钮（装备道具） */
+.category-equip {
+    background-color: rgba(100, 50, 200, 0.8);
+    border-color: rgba(200, 150, 255, 0.8);
+    color: rgba(255, 240, 255, 1);
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+/* 未选中的分类按钮 */
+.category-material, .category-consumable {
+    background-color: rgba(40, 20, 80, 0.7);
+    border-color: rgba(100, 50, 200, 0.5);
+    color: rgba(200, 180, 230, 1);
+}
+
+/* 分类按钮hover效果 */
+.category-sidebar > Button:hover {
+    background-color: rgba(110, 60, 210, 0.8);
+    box-shadow: 0 0 8px rgba(180, 140, 255, 0.6);
+}
+
+/* 物品网格容器 */
+.item-grid {
+    background-color: rgba(20, 10, 40, 0.5);
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid rgba(100, 50, 200, 0.4);
+}
+
+/* 物品槽位样式 */
+.item-slot {
+    background-image: linear-gradient(rgba(50, 30, 100, 0.7), rgba(30, 15, 60, 0.9));
+    border: 2px solid rgba(120, 80, 200, 0.6);
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+/* 物品槽位hover高亮 */
+.item-slot:hover {
+    border-color: rgba(200, 150, 255, 0.9);
+    box-shadow: 0 0 12px rgba(180, 140, 255, 0.7);
+    transform: scale(1.02);
+}
+
+/* 物品槽位内图片容器 */
+.item-slot > Image {
+    border-radius: 4px;
+    background-color: rgba(40, 20, 80, 0.5);
+}
+
+/* 底部操作栏样式 */
+.action-bar {
+    padding-top: 12px;
+    border-top: 1px solid rgba(180, 140, 255, 0.4);
+}
+
+/* 操作按钮通用样式 */
+.action-bar > Button {
+    font-family: "Microsoft YaHei UI";
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(130, 80, 220, 0.6);
+    transition: all 0.2s;
+}
+
+/* 普通操作按钮（整理/出售） */
+.btn-sort, .btn-sell {
+    background-color: rgba(40, 20, 80, 0.7);
+    color: rgba(200, 180, 230, 1);
+}
+
+/* 重点按钮（批量操作） */
+.btn-batch {
+    background-color: rgba(100, 50, 200, 0.8);
+    color: rgba(255, 240, 255, 1);
+    border-color: rgba(200, 150, 255, 0.8);
+}
+
+/* 操作按钮hover效果 */
+.action-bar > Button:hover {
+    background-color: rgba(110, 60, 210, 0.8);
+    box-shadow: 0 0 8px rgba(180, 140, 255, 0.6);
+    color: white;
+}

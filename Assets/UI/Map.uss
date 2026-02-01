@@ -1,0 +1,241 @@
+/* 全局基础样式 */
+:root {
+    --color-primary: #D9A566; /* 主色调-琥珀色 */
+    --color-secondary: #2D241D; /* 辅色调-深棕 */
+    --color-tertiary: #6B5544; /* 三级色-中棕 */
+    --color-quaternary: #8A7968; /* 四级色-浅棕 */
+    --color-bg-light: #E8DCC5; /* 浅色背景 */
+    --color-text-white: #FFFFFF; /* 白色文字 */
+    --color-text-brown: #4B3A2E; /* 深棕文字 */
+    
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-circle: 50%;
+    
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 20px;
+    
+    --font-size-sm: 12px;
+    --font-size-md: 16px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+}
+
+/* 主容器 */
+main-container {
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-text-brown);
+}
+
+/* 左侧面板 */
+left-panel {
+    width: 120px;
+    flex-direction: column;
+    padding: var(--spacing-sm);
+    background-color: var(--color-secondary);
+}
+
+left-panel > Image {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--border-radius-sm);
+    border: 2px solid var(--color-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+left-panel > Label {
+    color: var(--color-text-white);
+    font-size: var(--font-size-md);
+    margin-top: var(--spacing-xs);
+}
+
+left-panel > Label[text="姓名"],
+left-panel > Label[text="生命"],
+left-panel > Label[text="内力"] {
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+}
+
+
+
+/* 中间面板 */
+center-panel {
+    flex-grow: 1;
+    flex-direction: column;
+    margin: 0 var(--spacing-sm);
+}
+
+/* 顶部状态栏 */
+center-panel > VisualElement:first-child {
+    height: 40px;
+    background-color: var(--color-tertiary);
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--spacing-sm);
+}
+
+/* 顶部功能按钮组 */
+center-panel > VisualElement:first-child > VisualElement:last-child {
+    flex-direction: row;
+    gap: var(--spacing-sm);
+}
+
+/* 顶部功能按钮 */
+btn-menu, btn-add, btn-close {
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    background-color: transparent;
+}
+
+btn-menu:hover, btn-add:hover, btn-close:hover {
+    background-color: rgba(217, 165, 102, 0.3);
+    border-radius: var(--border-radius-sm);
+}
+
+/* 地图容器 */
+map-container {
+    flex-grow: 1;
+    background-color: var(--color-bg-light);
+    margin: var(--spacing-sm) 0;
+    border: 2px solid var(--color-tertiary);
+    position: relative;
+}
+
+map-bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+map-container > Label[text="太吾村"] {
+    position: absolute;
+    top: var(--spacing-lg);
+    left: var(--spacing-lg);
+    font-size: var(--font-size-xl);
+    color: var(--color-secondary);
+    font-weight: bold;
+    -unity-font-style: bold;
+}
+
+/* 关闭地图按钮 */
+btn-close-map {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    width: 28px;
+    height: 28px;
+    background-color: var(--color-primary);
+    border-radius: var(--border-radius-circle);
+    justify-content: center;
+    align-items: center;
+    border: none;
+}
+
+btn-close-map > Label {
+    color: var(--color-secondary);
+    font-size: var(--font-size-lg);
+    -unity-font-style: bold;
+}
+
+btn-close-map:hover {
+    background-color: #E6B870;
+}
+
+/* 底部功能按钮组 */
+center-panel > VisualElement:last-child {
+    flex-direction: row;
+    justify-content: space-around;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* 底部功能按钮 */
+btn-explore, btn-cultivate, btn-bag {
+    width: 120px;
+    height: 50px;
+    background-color: var(--color-secondary);
+    color: var(--color-text-white);
+    font-size: var(--font-size-lg);
+    border-radius: var(--border-radius-sm);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 1px solid var(--color-primary);
+    -unity-font-style: bold;
+}
+
+btn-cultivate {
+    background-color: #8B5A2B;
+}
+
+btn-explore:hover, btn-bag:hover {
+    background-color: #3D3023;
+}
+
+btn-cultivate:hover {
+    background-color: #9B6A3B;
+}
+
+btn-explore:active, btn-cultivate:active, btn-bag:active {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+}
+
+/* 右侧面板 */
+right-panel {
+    width: 80px;
+    flex-direction: column;
+    padding: var(--spacing-sm);
+    background-color: var(--color-secondary);
+}
+
+right-panel > VisualElement {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+right-panel > VisualElement:last-child {
+    margin-bottom: 0;
+}
+
+/* 右侧功能图标 */
+icon-task, icon-skill, icon-craft {
+    width: 48px;
+    height: 48px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-sm);
+}
+
+icon-task {
+    border: 2px solid var(--color-primary);
+}
+
+icon-skill, icon-craft {
+    border: 2px solid var(--color-quaternary);
+}
+
+icon-task:hover, icon-skill:hover, icon-craft:hover {
+    border-color: var(--color-primary);
+    background-color: rgba(217, 165, 102, 0.2);
+}
+
+/* 右侧功能文字 */
+right-panel > VisualElement > Label {
+    color: var(--color-primary);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-xs);
+    -unity-text-align: middle-center;
+}

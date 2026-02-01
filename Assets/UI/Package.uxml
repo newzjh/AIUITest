@@ -1,0 +1,42 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Package.uss?fileID=7433441132597879392&amp;guid=9f3ce10e6e718cf4180fff11380cfdbe&amp;type=3#Package" />
+    <ui:VisualElement name="backpack-window" style="width: 800px; height: 600px; background-color: rgba(17, 35, 64, 0.9); border-radius: 8px; padding: 16px;">
+        <ui:VisualElement name="title-bar" style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <ui:Label text="背包" style="font-size: 24px; color: white; font-weight: bold;" />
+            <ui:Button name="close-btn" text="×" style="width: 32px; height: 32px; font-size: 20px; color: white; background-color: rgba(100, 20, 20, 0.5); border-radius: 4px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="main-content" style="flex-direction: row; gap: 16px; flex-grow: 1;">
+            <ui:VisualElement name="category-sidebar" style="width: 120px; flex-direction: column; gap: 8px;">
+                <ui:Button name="category-equip" text="装备道具" style="height: 40px; font-size: 16px; color: white; background-color: rgba(100, 20, 200, 0.8); border-radius: 4px;" />
+                <ui:Button name="category-material" text="材料" style="height: 40px; font-size: 16px; color: white; background-color: rgba(30, 50, 90, 0.8); border-radius: 4px;" />
+                <ui:Button name="category-consumable" text="消耗品" style="height: 40px; font-size: 16px; color: white; background-color: rgba(30, 50, 90, 0.8); border-radius: 4px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="item-grid" style="flex-grow: 1; flex-direction: column; gap: 8px;">
+                <ui:VisualElement style="flex-direction: row; gap: 8px;">
+                    <ui:VisualElement name="item-slot" style="width: 80px; height: 80px; background-color: rgba(50, 70, 120, 0.8); border-radius: 4px; padding: 4px;">
+                        <ui:Image style="width: 100%; height: 100%;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="item-slot" style="width: 80px; height: 80px; background-color: rgba(50, 70, 120, 0.8); border-radius: 4px; padding: 4px;">
+                        <ui:Image style="width: 100%; height: 100%;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="item-slot" style="width: 80px; height: 80px; background-color: rgba(50, 70, 120, 0.8); border-radius: 4px; padding: 4px;">
+                        <ui:Image style="width: 100%; height: 100%;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="item-slot" style="width: 80px; height: 80px; background-color: rgba(50, 70, 120, 0.8); border-radius: 4px; padding: 4px;">
+                        <ui:Image style="width: 100%; height: 100%;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="item-slot" style="width: 80px; height: 80px; background-color: rgba(50, 70, 120, 0.8); border-radius: 4px; padding: 4px;">
+                        <ui:Image style="width: 100%; height: 100%;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-direction: row; gap: 8px;" />
+                <ui:VisualElement style="flex-direction: row; gap: 8px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="action-bar" style="flex-direction: row; justify-content: flex-end; gap: 8px; margin-top: 16px;">
+            <ui:Button name="btn-sort" text="整理" style="width: 80px; height: 36px; color: white; background-color: rgba(30, 50, 90, 0.8); border-radius: 4px;" />
+            <ui:Button name="btn-sell" text="出售" style="width: 80px; height: 36px; color: white; background-color: rgba(30, 50, 90, 0.8); border-radius: 4px;" />
+            <ui:Button name="btn-batch" text="批量操作" style="width: 120px; height: 36px; color: white; background-color: rgba(100, 20, 200, 0.8); border-radius: 4px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
